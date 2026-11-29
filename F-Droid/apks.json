@@ -53,10 +53,10 @@
   },
   {
     "name": "TermuxX11",
-    "baseUrl": "https://github.com/termux/termux-x11/releases/download/nightly/termux-x11-universal-debug.apk",
+    "baseUrl": "https://github.com/termux/termux-x11/releases/download/{ver}/termux-x11-universal-release.apk",
     "version": {
       "url": "https://api.github.com/repos/termux/termux-x11/releases/latest",
-      "json": "name"
+      "json": "tag_name"
     }
   },
   {
