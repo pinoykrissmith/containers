@@ -52,6 +52,13 @@
 	}
 }
 
+(tailscale) {
+	tls {
+		get_certificate tailscale
+	}
+	tailscale_auth
+}
+
 (lan) {
 	@lan {
 		remote_ip 192.168.0.0/24
@@ -74,9 +81,9 @@ vw.{$MY_DOMAIN} {
 	}
 }
 
-vw.{$TAILNET} {
+:443 {
 	import nolog
-	tailscale_auth
+	import tailscale
 	bind tailscale/vw
 	reverse_proxy vaultwarden:8080
 }
@@ -92,9 +99,9 @@ rss.{$MY_DOMAIN} {
 	}
 }
 
-rss.{$TAILNET} {
+:443 {
 	import nolog
-	tailscale_auth
+	import tailscale
 	bind tailscale/rss
 	reverse_proxy miniflux:8080
 }
@@ -110,9 +117,9 @@ eb2ab.{$MY_DOMAIN} {
 	}
 }
 
-eb2ab.{$TAILNET} {
+:443 {
 	import nolog
-	tailscale_auth
+	import tailscale
 	bind tailscale/eb2ab
 	reverse_proxy ebook2audiobookpiper:8080
 }
@@ -129,9 +136,9 @@ fdroid.{$MY_DOMAIN} {
 	redir / /repo 301
 }
 
-fdroid.{$TAILNET} {
+:443 {
 	import nolog
-	tailscale_auth
+	import tailscale
 	bind tailscale/fdroid
 	reverse_proxy fdroid:8080
 }
@@ -147,9 +154,9 @@ music.{$MY_DOMAIN} {
 	}
 }
 
-music.{$TAILNET} {
+:443 {
 	import nolog
-	tailscale_auth
+	import tailscale
 	bind tailscale/music
 	reverse_proxy navidrome:4533
 }
@@ -177,9 +184,9 @@ nitter.{$MY_DOMAIN} {
 	}
 }
 
-nitter.{$TAILNET} {
+:443 {
 	import nolog
-	tailscale_auth
+	import tailscale
 	bind tailscale/nitter
 	reverse_proxy nitter-gluetun:8080
 }
@@ -195,9 +202,9 @@ sync.{$MY_DOMAIN} {
 	}
 }
 
-sync.{$TAILNET} {
+:443 {
 	import nolog
-	tailscale_auth
+	import tailscale
 	bind tailscale/sync
 	reverse_proxy resilio-sync:8888
 }
