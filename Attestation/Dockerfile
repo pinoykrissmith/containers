@@ -15,7 +15,7 @@ RUN sed -i 's/"::1", 8080/"127.0.0.1", 8000/' src/main/java/app/attestation/serv
 	&& sed -i 's/"attestation.app"/System.getenv("DOMAIN") != null ? System.getenv("DOMAIN") : "attestation.app"/g' src/main/java/app/attestation/server/AttestationServer.java \
 	&& sed -i 's/"990E04F0864B19F14F84E0E432F7A393F297AB105A22C1E1B10B442A4A62C42C"/System.getenv("CERTIFICATE") != null ? System.getenv("CERTIFICATE") : "990E04F0864B19F14F84E0E432F7A393F297AB105A22C1E1B10B442A4A62C42C"/g' src/main/java/app/attestation/server/AttestationProtocol.java
 
-RUN ./gradlew compileSqliteJni build -x checkSqliteJniGlibc
+RUN ./gradlew compileSqliteJni build -x checkSqliteJniGlibc && mv build/libs/libsqlite3-jni.so /
 RUN npm ci --ignore-scripts \
 	&& python3 -m venv /opt/venv \
 	&& pip3 install --no-cache-dir -r requirements.txt \
@@ -49,7 +49,7 @@ COPY --from=docker.io/nginxinc/nginx-unprivileged:stable-alpine-slim /etc/nginx/
 COPY --from=docker.io/nginxinc/nginx-unprivileged:stable-alpine-slim /docker-entrypoint.d /docker-entrypoint.d
 COPY --from=docker.io/nginxinc/nginx-unprivileged:stable-alpine-slim /docker-entrypoint.sh /docker-entrypoint.sh
 COPY --from=0 /app/build/libs /app
-COPY --from=0 /app/build/libs/libsqlite3-jni.so /usr/lib/libsqlite3-jni.so
+COPY --from=0 /libsqlite3-jni.so /usr/lib/libsqlite3-jni.so
 COPY --from=0 /javaruntime $JAVA_HOME
 RUN --network=none printf '#!/bin/sh\n/opt/java/openjdk/bin/java -jar /app/attestation-server.jar &' > /docker-entrypoint.d/99-attestation.sh \
 	&& chmod +x /docker-entrypoint.d/99-attestation.sh
