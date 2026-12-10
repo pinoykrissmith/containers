@@ -1,11 +1,11 @@
 FROM docker.io/library/golang:1
-ARG VERSION=2.11.2
+ARG VERSION=2.11.9
 ENV GO111MODULE=on \
 	CGO_ENABLED=0
 RUN go run github.com/caddyserver/xcaddy/cmd/xcaddy@latest build v${VERSION} --output /usr/bin/caddy \
 	--with github.com/caddy-dns/cloudflare@a8737d095ad5a48ca031cea6ab704057dbc2d250 \
 	--with github.com/WeidiDeng/caddy-cloudflare-ip@f53b62aa13cb7ad79c8b47aacc3f2f03989b67e5 \
-	--with github.com/tailscale/caddy-tailscale@de41b249af4fd2083612c3b2303197e92787d1c5
+	--with github.com/tailscale/caddy-tailscale@6aee672bb1744f7cf0900449241e36d03613a5ce
 
 FROM scratch
 ENV XDG_CONFIG_HOME=/config \
