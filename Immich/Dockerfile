@@ -1,11 +1,11 @@
-ARG VERSION=3.4.3
+ARG VERSION=4.0.1
 
 FROM docker.io/library/postgres:17 AS vectorchord
-ARG VC_VERSION=0.5.3
+ARG VC_VERSION=1.5.0
 ARG UID=200012
 
 RUN apt-get update && apt-get install -y ca-certificates postgresql-$PG_MAJOR-pgvector wget \
-	&& wget -nv -O /tmp/vchord.deb https://github.com/tensorchord/VectorChord/releases/download/$VC_VERSION/postgresql-${PG_MAJOR%.*}-vchord_${VC_VERSION#"v"}-1_$(dpkg --print-architecture).deb \
+	&& wget -nv -O /tmp/vchord.deb "https://github.com/pgsty/vchord/releases/download/${VC_VERSION}/postgresql-${PG_MAJOR%.*}-vchord_${VC_VERSION#v}-1_$(dpkg --print-architecture).deb" \
 	&& apt-get install -y /tmp/vchord.deb && apt-get purge -y ca-certificates wget && apt-get autoremove -y \
 	&& rm -rf /var/lib/apt/lists/* /var/cache/apt/* /tmp/vchord.deb /usr/local/bin/gosu
 
