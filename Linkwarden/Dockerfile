@@ -1,4 +1,4 @@
-ARG VERSION=2.17.0
+ARG VERSION=2.18.0
 FROM ghcr.io/linkwarden/linkwarden:v${VERSION} AS build
 FROM docker.io/library/node:22-trixie-slim
 WORKDIR /data
@@ -37,4 +37,4 @@ RUN --network=none find /usr -type f -perm /4000 -exec chmod u-s {} \; && find /
 EXPOSE 3000
 USER node
 
-CMD ["sh", "-c", "export PATH=/data/node_modules/.bin:$PATH && prisma migrate deploy --schema=/data/packages/prisma/schema.prisma && exec concurrently -k -n web,worker \"cd /data/apps/web && exec next start\" \"cd /data/apps/worker && exec tsx worker.ts\""]
+CMD ["sh", "-c", "export PATH=/data/node_modules/.bin:$PATH && prisma migrate deploy --schema=/data/packages/prisma/schema.prisma && exec concurrently -k --kill-signal SIGKILL -n web,worker \"cd /data/apps/web && exec next start\" \"cd /data/apps/worker && exec tsx worker.ts\""]
